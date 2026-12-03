@@ -1,0 +1,2 @@
+Every UPnP SOAP action the lab router received across all lab runs (counted with sort | uniq -c):
+     21 GetGenericPortMappingEntry

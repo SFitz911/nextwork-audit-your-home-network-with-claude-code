@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Fake `nmcli` for the lab: answers the nmcli queries the checker makes, from lab/router_state.json.
+The SSID, BSSIDs and neighbours are invented. Only the lab client namespace puts this on PATH."""
+import json, sys
+from pathlib import Path
+st = json.loads((Path(__file__).resolve().parent.parent / "router_state.json").read_text())
+w = st["wifi"]
+args = " ".join(sys.argv[1:])
+if "device wifi list" in args:
+    nets = [dict(active="yes", ssid=w["ssid"], bssid=w["bssid"], chan=w["channel"], security=w["list_security"])] + [
+        dict(active="no", ssid=n["ssid"], bssid=n["bssid"], chan=n["channel"], security=n["security"]) for n in w["neighbours"]]
+    for n in nets:
+        freq = 2407 + 5 * n["chan"] if n["chan"] <= 14 else 5000 + 5 * n["chan"]
+        print(f"ACTIVE:{n['active']}\nSSID:{n['ssid']}\nBSSID:{n['bssid'].upper()}\nMODE:Infra\nCHAN:{n['chan']}\nFREQ:{freq} MHz\nSIGNAL:70\nSECURITY:{n['security']}\nWPA-FLAGS:\nRSN-FLAGS:")
+elif args.startswith("-t -f general,wifi-properties,wired-properties"):
+    print("GENERAL.DEVICE:wlan0\nGENERAL.TYPE:wifi\nGENERAL.HWADDR:02:00:00:AA:BB:CC\n")
+elif args.startswith("-t -f general,wifi-properties,capabilities,ip4,ip6 device show"):
+    print(f"GENERAL.DEVICE:wlan0\nGENERAL.TYPE:wifi\nGENERAL.VENDOR:Lab\nGENERAL.PRODUCT:Lab WLAN\nGENERAL.HWADDR:02:00:00:AA:BB:CC\nGENERAL.CONNECTION:{w['ssid']}\nGENERAL.CON-UUID:3f1c2a9e-5b7d-4e2a-9c11-0a1b2c3d4e5f")
+elif args.startswith("-t connection show"):
+    print(f"connection.id:{w['ssid']}\nconnection.uuid:3f1c2a9e-5b7d-4e2a-9c11-0a1b2c3d4e5f\nconnection.type:802-11-wireless\nconnection.autoconnect:yes\n"
+          f"802-11-wireless.ssid:{w['ssid']}\n802-11-wireless.seen-bssids:{w['bssid'].upper()}\n802-11-wireless-security.key-mgmt:{w['key_mgmt']}")

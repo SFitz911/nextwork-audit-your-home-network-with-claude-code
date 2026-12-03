@@ -1,0 +1,19 @@
+{
+  "telnet": true,
+  "upnp": true,
+  "mappings": [
+    {"external": 32400, "internal": 32400, "protocol": "TCP", "client": "192.168.50.40", "description": "MediaServer"},
+    {"external": 3074, "internal": 3074, "protocol": "UDP", "client": "192.168.50.41", "description": "GameConsole"}
+  ],
+  "wifi": {
+    "ssid": "LabHome-2G", "bssid": "02:11:22:33:44:01", "channel": 6,
+    "key_mgmt": "wpa-psk", "list_security": "WPA1 WPA2",
+    "neighbours": [
+      {"ssid": "Neighbour-A", "bssid": "02:aa:00:00:00:01", "channel": 6, "security": "WPA2"},
+      {"ssid": "Neighbour-B", "bssid": "02:aa:00:00:00:02", "channel": 6, "security": "WPA2"},
+      {"ssid": "Neighbour-C", "bssid": "02:aa:00:00:00:03", "channel": 6, "security": "WPA2 WPA3"},
+      {"ssid": "Neighbour-D", "bssid": "02:aa:00:00:00:04", "channel": 11, "security": "WPA2"},
+      {"ssid": "Neighbour-E", "bssid": "02:aa:00:00:00:05", "channel": 1, "security": "WPA2"}
+    ]
+  }
+}

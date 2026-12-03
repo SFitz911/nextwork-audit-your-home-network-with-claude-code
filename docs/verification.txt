@@ -1,0 +1,5 @@
+$ python3 -m py_compile netcheck.py lab/mock_router.py && python3 netcheck.py 10.0.0.1 2>&1 | grep -q 'never takes a target' && python3 -c "import json,re;a=json.load(open('netcheck-report.json'));b=json.load(open('netcheck-report.previous.json'));assert (b['score'],a['score'])==(11,72);t=open('docs/02-boundary-tests.txt').read();assert t.count('exit=1')==2;w=open('docs/04-watch-run.txt').read();assert w.count('CHANGED')==1 and 'baseline' in w;assert open('docs/upnp-actions-seen-by-router.txt').read().split()[-1]=='GetGenericPortMappingEntry';bad=re.compile(r'LabHome|Neighbour|02:11:22|02:aa:|192\\.168\\.50\\.');assert not any(bad.search(open(f).read()) for f in ['netcheck-report.json','netcheck-report.previous.json','docs/01-before.txt','docs/03-after.txt']);print('NETCHECK OK')"
+
+NETCHECK OK
+
+[exit code 0]

@@ -1,0 +1,17 @@
+$ netcheck.py   (after: telnet off, Wi-Fi WPA2/WPA3 on channel 11; UPnP left on)
+netcheck: gateway <private, not printed> | score 72/100 | evidence 89%
+  tcp_22                   closed
+  tcp_23                   closed
+  tcp_80                   open
+  tcp_443                  closed
+  tcp_7547                 closed
+  upnp                     on, 2 mappings
+  wifi_security            modern
+  wifi_same_channel_aps    1
+  dns_encrypted            unknown
+compared with last saved report: 11 -> 72 (+61)
+  changed tcp_23: open -> closed
+  changed wifi_security: legacy -> modern
+  changed wifi_same_channel_aps: 3 -> 1
+fix 1: Check each UPnP mapping belongs to a device you recognise, then turn UPnP off if nothing needs it.
+fix 2: Use the router's https admin page if it has one, and turn off plain http admin.

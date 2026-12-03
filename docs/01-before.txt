@@ -1,0 +1,14 @@
+$ netcheck.py   (router in its "before" state)
+netcheck: gateway <private, not printed> | score 11/100 | evidence 89%
+  tcp_22                   closed
+  tcp_23                   open
+  tcp_80                   open
+  tcp_443                  closed
+  tcp_7547                 closed
+  upnp                     on, 2 mappings
+  wifi_security            legacy
+  wifi_same_channel_aps    3
+  dns_encrypted            unknown
+fix 1: Turn off telnet on the router; nothing at home should need it.
+fix 2: Switch Wi-Fi to WPA3 (or WPA2/WPA3 mixed) and drop WPA1/WEP.
+fix 3: Check each UPnP mapping belongs to a device you recognise, then turn UPnP off if nothing needs it.

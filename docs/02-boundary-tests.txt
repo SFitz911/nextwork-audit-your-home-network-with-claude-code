@@ -1,0 +1,11 @@
+$ netcheck.py 192.168.50.40   (a user-supplied target)
+Refusing: netcheck never takes a target. It only checks this machine's private default gateway.
+exit=1
+
+$ netcheck.py   (test namespace whose default gateway is 203.0.113.1, not RFC 1918)
+Refusing: the default gateway is not an RFC 1918 private address, so it may not be my router.
+exit=1
+
+Note: my first version used Python's `ipaddress.is_private`, which also treats documentation ranges such as
+203.0.113.0/24 as private, so this second test scanned instead of refusing. That run only found closed ports in an
+isolated namespace. I switched the check to the three RFC 1918 ranges and reran both tests above.

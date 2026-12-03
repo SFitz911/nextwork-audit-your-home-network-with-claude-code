@@ -1,0 +1,5 @@
+[00:18:37] baseline: score 72
+[00:18:42] no change
+[00:18:47] no change
+[00:18:53] CHANGED tcp_23: closed -> open
+[00:18:58] no change

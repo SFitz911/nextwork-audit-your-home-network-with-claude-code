@@ -1,0 +1,15 @@
+{
+ "saved": "2026-12-03 00:18",
+ "checks": {
+  "tcp_22": "closed",
+  "tcp_23": "closed",
+  "tcp_80": "open",
+  "tcp_443": "closed",
+  "tcp_7547": "closed",
+  "upnp": "on, 2 mappings",
+  "wifi_security": "modern",
+  "wifi_same_channel_aps": 1,
+  "dns_encrypted": "unknown"
+ },
+ "score": 72
+}
